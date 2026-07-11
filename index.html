@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Credit Solutions - Here to help you do MORE with your money</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-yellow: #F4C430;
+            --dark-yellow: #D4A017;
+            --primary-blue: #1E3A5F;
+            --light-blue: #2B5F8E;
+            --accent-blue: #4A90D9;
+            --gray: #6C757D;
+            --light-gray: #F5F7FA;
+            --dark-gray: #2C3E50;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-gray);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .top-bar {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        .top-bar a:hover { color: var(--primary-yellow); }
+        .top-bar i { margin-right: 5px; color: var(--primary-yellow); }
+
+        nav {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span { color: var(--primary-yellow); }
+        .logo i { font-size: 32px; color: var(--primary-yellow); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-links li { position: relative; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-blue);
+            background: rgba(244, 196, 48, 0.15);
+        }
+
+        .nav-links a.active { font-weight: 600; }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            border-radius: 10px;
+            padding: 10px 0;
+            min-width: 260px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .nav-links li:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 20px;
+            border-radius: 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .dropdown-menu a:last-child { border-bottom: none; }
+
+        .dropdown-menu a:hover {
+            background: var(--light-gray);
+            padding-left: 25px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary-blue);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary-yellow);
+            color: var(--black);
+            box-shadow: 0 4px 15px rgba(244, 196, 48, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-yellow);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 196, 48, 0.5);
+        }
+
+        .btn-blue {
+            background: var(--primary-blue);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(30, 58, 95, 0.4);
+        }
+
+        .btn-blue:hover {
+            background: var(--light-blue);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--primary-blue);
+        }
+
+        .btn-white:hover { background: var(--light-gray); }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(244, 196, 48, 0.1);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span { color: var(--primary-yellow); }
+
+        .hero-content p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            max-width: 400px;
+            margin-left: auto;
+        }
+
+        .hero-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .hero-card .stat {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: var(--light-gray);
+            border-radius: 12px;
+        }
+
+        .hero-card .stat i {
+            font-size: 28px;
+            color: var(--primary-yellow);
+            width: 50px;
+            height: 50px;
+            background: rgba(244, 196, 48, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-card .stat div strong {
+            display: block;
+            color: var(--primary-blue);
+            font-size: 18px;
+        }
+
+        .hero-card .stat div span {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .section { padding: 80px 0; }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 16px;
+        }
+
+        .section-header .tag {
+            display: inline-block;
+            background: rgba(244, 196, 48, 0.2);
+            color: var(--dark-yellow);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-yellow);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(244,196,48,0.2), rgba(30,58,95,0.1));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: var(--primary-blue);
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .service-card .link {
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.3s;
+        }
+
+        .service-card .link:hover { gap: 10px; }
+
+        .how-it-works { background: var(--light-gray); }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-yellow);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            box-shadow: 0 4px 15px rgba(244, 196, 48, 0.4);
+        }
+
+        .step h3 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .testimonials {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            color: var(--white);
+        }
+
+        .testimonials .section-header h2,
+        .testimonials .section-header p { color: var(--white); }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .testimonial-card .stars {
+            color: var(--primary-yellow);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .testimonial-card p {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial-card .author {
+            font-weight: 600;
+            color: var(--primary-yellow);
+        }
+
+        .calculator-box {
+            background: linear-gradient(135deg, var(--light-gray), #fff);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 2px solid rgba(244, 196, 48, 0.3);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .calc-input { margin-bottom: 20px; }
+
+        .calc-input label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .calc-input input, .calc-input select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .calc-input input:focus, .calc-input select:focus {
+            outline: none;
+            border-color: var(--primary-yellow);
+        }
+
+        .calc-result {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .calc-result.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .calc-result h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .calc-result p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-content { padding: 60px 0; }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            padding: 80px 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin: 50px 0;
+        }
+
+        .content-grid.reverse { direction: rtl; }
+        .content-grid.reverse > * { direction: ltr; }
+
+        .content-text h2 {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .content-text p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .content-text ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .content-text ul li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            color: var(--dark-gray);
+        }
+
+        .content-text ul li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary-yellow);
+        }
+
+        .content-image {
+            background: linear-gradient(135deg, var(--light-gray), #fff);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .content-image i {
+            font-size: 80px;
+            color: var(--primary-yellow);
+            opacity: 0.8;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .info-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-yellow);
+        }
+
+        .info-card h4 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-blue);
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover { background: var(--light-gray); }
+
+        .faq-question i {
+            transition: transform 0.3s;
+            color: var(--primary-yellow);
+        }
+
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+            color: var(--gray);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 25px 20px;
+            max-height: 300px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .contact-info-card i {
+            width: 50px;
+            height: 50px;
+            background: rgba(244, 196, 48, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--primary-blue);
+            flex-shrink: 0;
+        }
+
+        .contact-info-card h4 {
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .contact-info-card p, .contact-info-card a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .contact-info-card a:hover { color: var(--primary-blue); }
+
+        .contact-form {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e8e8e8;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-yellow);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .blog-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 48px;
+        }
+
+        .blog-content { padding: 25px; }
+
+        .blog-content .date {
+            font-size: 13px;
+            color: var(--primary-yellow);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .blog-content h3 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .blog-content p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        footer {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand h3 span { color: var(--primary-yellow); }
+
+        .footer-brand p {
+            opacity: 0.8;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            color: var(--primary-yellow);
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .footer-links ul { list-style: none; }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            padding: 6px 0;
+            font-size: 14px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover { color: var(--primary-yellow); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--primary-yellow);
+            color: var(--black);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 28px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-tooltip {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--white);
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .whatsapp-float:hover + .whatsapp-tooltip { opacity: 1; }
+
+        .page {
+            display: none;
+            animation: fadeInPage 0.4s ease;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            z-index: 10000;
+            transform: translateX(400px);
+            transition: transform 0.4s;
+            font-weight: 500;
+        }
+
+        .toast.show { transform: translateX(0); }
+        .toast.success { background: #28a745; }
+
+        @media (max-width: 768px) {
+            .hero .container,
+            .content-grid,
+            .contact-grid { grid-template-columns: 1fr; }
+
+            .hero-content h1 { font-size: 36px; }
+
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-links.active { display: flex; }
+
+            .mobile-menu-btn { display: block; }
+
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                padding-left: 20px;
+                display: none;
+            }
+
+            .dropdown-menu.active { display: block; }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 28px; }
+            .section-header h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div>
+                <i class="fas fa-phone"></i> 021 213 3151
+                <a href="mailto:info@financecreditsolutions.co.za"><i class="fas fa-envelope"></i> info@financecreditsolutions.co.za</a>
+            </div>
+            <div>
+                <a href="https://wa.me/27682322454" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <i class="fas fa-shield-alt"></i>
+                Finance <span>Credit</span> Solutions
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+                <li>
+                    <a href="#" onclick="toggleDropdown(event)">Our Solutions <i class="fas fa-chevron-down" style="font-size:10px;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="#" onclick="showPage('debt-review')">Debt Review</a>
+                        <a href="#" onclick="showPage('clearance-certificate')">Clearance Certificate</a>
+                        <a href="#" onclick="showPage('savings')">Savings</a>
+                        <a href="#" onclick="showPage('protect-loans')">Protect Your Loans</a>
+                        <a href="#" onclick="showPage('get-out-debt')">Get Out of Debt</a>
+                    </div>
+                </li>
+                <li><a href="#" onclick="showPage('calculator')">Calculator</a></li>
+                <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+            </ul>
+            <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Do <span>MORE</span> with your money.</h1>
+                    <p>Finance Credit Solutions helps South Africans reduce debt, save more, and achieve financial freedom. Professional, registered, and here for you.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn btn-primary" onclick="showPage('debt-review')">Get Debt Help</a>
+                        <a href="#" class="btn btn-white" onclick="showPage('calculator')">Calculate Savings</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-card">
+                        <h3>Why Choose Us?</h3>
+                        <div class="stat">
+                            <i class="fas fa-users"></i>
+                            <div><strong>10,000+</strong><span>South Africans Helped</span></div>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-certificate"></i>
+                            <div><strong>NCR Registered</strong><span>Fully Compliant & Trusted</span></div>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-chart-line"></i>
+                            <div><strong>R50M+</strong><span>Debt Managed Successfully</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tag">Our Solutions</span>
+                    <h2>Save Time. Save Money.</h2>
+                    <p>Comprehensive financial solutions tailored to your needs. From debt review to savings plans, we help you take control.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card" onclick="showPage('debt-review')">
+                        <div class="service-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                        <h3>Debt Review</h3>
+                        <p>Reduce your monthly debt payments and get immediate financial relief with our professional debt counselling service.</p>
+                        <span class="link">Learn More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <div class="service-card" onclick="showPage('clearance-certificate')">
+                        <div class="service-icon"><i class="fas fa-file-signature"></i></div>
+                        <h3>Clearance Certificate</h3>
+                        <p>Legally remove the debt review flag from your credit record. Get your Form 19 certificate fast and hassle-free.</p>
+                        <span class="link">Learn More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <div class="service-card" onclick="showPage('savings')">
+                        <div class="service-icon"><i class="fas fa-piggy-bank"></i></div>
+                        <h3>Savings</h3>
+                        <p>Flexible savings plans with no fees and no lock-ins. Start building your financial safety net from just R50/month.</p>
+                        <span class="link">Learn More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <div class="service-card" onclick="showPage('protect-loans')">
+                        <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Protect Your Loans</h3>
+                        <p>Credit life cover that protects you and your family if you can't repay your loans due to retrenchment, disability, or death.</p>
+                        <span class="link">Learn More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <div class="service-card" onclick="showPage('get-out-debt')">
+                        <div class="service-icon"><i class="fas fa-check-circle"></i></div>
+                        <h3>Get Out of Debt</h3>
+                        <p>Our proven 6-step process helps you become debt-free. Join thousands of South Africans who have regained their financial freedom.</p>
+                        <span class="link">Learn More <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                    <div class="service-card" onclick="showPage('calculator')">
+                        <div class="service-icon"><i class="fas fa-calculator"></i></div>
+                        <h3>Debt Calculator</h3>
+                        <p>See how much you could save with our debt review calculator. Instant estimates, no obligation, 100% confidential.</p>
+                        <span class="link">Calculate Now <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section how-it-works">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tag">Process</span>
+                    <h2>How It Works</h2>
+                    <p>Getting started is simple. Four easy steps to financial freedom.</p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Apply Online</h3>
+                        <p>Fill out our quick online form or WhatsApp us. It takes less than 2 minutes.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>We Assess</h3>
+                        <p>Our NCR-registered debt counsellors review your financial situation for free.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Get Approved</h3>
+                        <p>We negotiate with your creditors to reduce payments and secure a court order.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Live Free</h3>
+                        <p>Make one affordable payment each month and watch your debt disappear.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tag" style="background:rgba(255,255,255,0.2);color:#fff;">Testimonials</span>
+                    <h2>Don't take our word for it</h2>
+                    <p>See what our clients say about their journey to financial freedom.</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Brilliant service which was fast and effective. They understand your needs and are very fast, effective, friendly and efficient. 20/10 rating with everything."</p>
+                        <div class="author">Siyolisile</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"I've been in debt I couldn't even buy groceries but ever since I joined Finance Credit Solutions things were starting to be better. I can recommend it to anyone."</p>
+                        <div class="author">Malvin</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"I never thought I would get out of debt so easily. When I was told that I will pay a reduced fixed amount I was so relieved. My debt was over R300K but now I consider myself debt free."</p>
+                        <div class="author">Khosi</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"I have had a long road to get debt free. There were 5 years with no salary increase, family emergencies and Covid. But Finance Credit Solutions supported me all the way. I am debt free today."</p>
+                        <div class="author">George</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Their service is professional, and clear. Had no problems, and they take you as an individual and treat your case as it is. Will definitely recommend their service to everyone."</p>
+                        <div class="author">Nico</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Thank you for the amazing service. I got my clearance certificate within 24 hrs. I got follow-up emails and calls to explain the procedure and what the next steps would be."</p>
+                        <div class="author">Jedathan</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background: var(--light-gray);">
+            <div class="container" style="text-align:center;">
+                <h2 style="font-size:36px;color:var(--primary-blue);margin-bottom:15px;">Ready to Do MORE with Your Money?</h2>
+                <p style="color:var(--gray);margin-bottom:30px;max-width:600px;margin-left:auto;margin-right:auto;">Take the first step towards financial freedom. Our team is ready to help you reduce your debt and start saving.</p>
+                <a href="#" class="btn btn-primary" onclick="showPage('contact')" style="margin-right:15px;">Contact Us</a>
+                <a href="https://wa.me/27682322454" class="btn btn-blue" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- DEBT REVIEW PAGE -->
+    <div id="page-debt-review" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Debt Review</h1>
+                <p>Pay less for your debt each month and get immediate relief. NCR-registered debt counselling you can trust.</p>
+            </div>
+        </div>
+        <div class="container page-content">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2>Pay Less. Stress Less.</h2>
+                    <p>Debt Review (also known as Debt Counselling) is a legal process under the National Credit Act that helps over-indebted South Africans reduce their monthly debt repayments to an affordable amount.</p>
+                    <p>At Finance Credit Solutions, our NCR-registered debt counsellors negotiate with your creditors on your behalf to lower interest rates, extend payment terms, and consolidate all your debt into one reduced monthly payment.</p>
+                    <ul>
+                        <li>Reduce monthly debt payments by up to 50%</li>
+                        <li>One affordable payment instead of many</li>
+                        <li>Protection from legal action and asset repossession</li>
+                        <li>Fixed, structured repayment plan</li>
+                        <li>Professional guidance every step of the way</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" onclick="showPage('calculator')">Calculate Your Savings</a>
+                </div>
+                <div class="content-image">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3 style="margin-top:20px;color:var(--primary-blue);">Immediate Relief</h3>
+                    <p style="color:var(--gray);">Most clients see their payments reduced within the first month.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top:60px;">
+                <span class="tag">Features</span>
+                <h2>How We'll Help You</h2>
+            </div>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h4><i class="fas fa-gavel" style="color:var(--primary-yellow);margin-right:8px;"></i>Legal Protection</h4>
+                    <p>Once under debt review, creditors cannot take legal action against you or repossess your assets.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-percentage" style="color:var(--primary-yellow);margin-right:8px;"></i>Reduced Interest</h4>
+                    <p>We negotiate lower interest rates with your creditors, saving you thousands over the repayment period.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-user-shield" style="color:var(--primary-yellow);margin-right:8px;"></i>Personalised Plan</h4>
+                    <p>Every financial situation is unique. We create a repayment plan tailored to your income and expenses.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-lock" style="color:var(--primary-yellow);margin-right:8px;"></i>Secure Process</h4>
+                    <p>Your information is handled with strict confidentiality. We are fully POPIA compliant.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top:60px;">
+                <span class="tag">FAQ</span>
+                <h2>Common Questions</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What is debt review? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Debt review is a formal legal process under the National Credit Act where a registered debt counsellor assesses your financial situation and negotiates with your creditors to reduce your monthly debt repayments to an affordable amount.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        Will debt review affect my credit score? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        While under debt review, you will have a flag on your credit record indicating you are under debt counselling. This prevents you from taking on new debt. Once you have paid off all your debt, you receive a clearance certificate and the flag is removed.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        How long does debt review take? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        The length of debt review depends on your total debt and repayment ability. Most clients complete the process within 3 to 5 years. The key is consistency with your reduced monthly payments.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        What costs are involved? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Debt review fees are regulated by the National Credit Regulator and are included in your restructured repayment plan. You do not pay anything upfront. Fees typically include an application fee, restructuring fee, and a small monthly aftercare fee.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLEARANCE CERTIFICATE PAGE -->
+    <div id="page-clearance-certificate" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Clearance Certificate</h1>
+                <p>Get your Form 19 debt review clearance certificate and legally remove the debt review flag from your credit record.</p>
+            </div>
+        </div>
+        <div class="container page-content">
+            <div class="content-grid reverse">
+                <div class="content-image">
+                    <i class="fas fa-file-signature"></i>
+                    <h3 style="margin-top:20px;color:var(--primary-blue);">Form 19 Certificate</h3>
+                    <p style="color:var(--gray);">Legally recognised by all credit bureaus in South Africa.</p>
+                </div>
+                <div class="content-text">
+                    <h2>Unlock Your Financial Freedom</h2>
+                    <p>Have you paid up your debt under debt review? You are entitled to a Clearance Certificate (Form 19) which legally removes the debt review flag from your credit record at all major credit bureaus.</p>
+                    <p>At Finance Credit Solutions, we process clearance certificates fast — often within 24 to 48 hours of confirming your final payment. Don't let an outdated debt review flag hold you back from accessing credit or buying a home.</p>
+                    <ul>
+                        <li>Fast processing within 24-48 hours</li>
+                        <li>Legally removes the debt review flag</li>
+                        <li>Notified to all major credit bureaus</li>
+                        <li>Restores your creditworthiness</li>
+                        <li>Allows you to apply for credit again</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" onclick="showPage('contact')">Apply for Certificate</a>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top:60px;">
+                <span class="tag">Steps</span>
+                <h2>Get the Debt Review Status Removed in 6 Easy Steps</h2>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Contact Us</h3>
+                    <p>Reach out via WhatsApp, phone, or email to start your clearance application.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Submit Documents</h3>
+                    <p>Provide your ID, proof of final payment, and debt review order details.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>We Verify</h3>
+                    <p>Our team confirms all debts are settled with your creditors.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Issue Certificate</h3>
+                    <p>We issue your Form 19 Clearance Certificate within 24-48 hours.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Notify Bureaus</h3>
+                    <p>We notify TransUnion, Experian, and other bureaus to remove the flag.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <h3>Credit Restored</h3>
+                    <p>Your credit record is updated, and you can apply for credit again.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAVINGS PAGE -->
+    <div id="page-savings" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Savings</h1>
+                <p>Flexible savings plans for South Africans. No fees, no lock-ins, just smart saving.</p>
+            </div>
+        </div>
+        <div class="container page-content">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2>Start Building Your Safety Net</h2>
+                    <p>From just R50 per month, you can start building a financial safety net with Finance Credit Solutions. Our savings plans are designed to be flexible, accessible, and rewarding.</p>
+                    <p>Whether you are saving for emergencies, a big purchase, or just want the peace of mind that comes with having money set aside, we have a solution for you.</p>
+                    <ul>
+                        <li>No monthly fees or hidden charges</li>
+                        <li>No lock-in period — access your money anytime</li>
+                        <li>Start from as little as R50 per month</li>
+                        <li>Competitive interest rates</li>
+                        <li>Easy online management</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" onclick="showPage('contact')">Open a Savings Plan</a>
+                </div>
+                <div class="content-image">
+                    <i class="fas fa-piggy-bank"></i>
+                    <h3 style="margin-top:20px;color:var(--primary-blue);">Smart Saving</h3>
+                    <p style="color:var(--gray);">Watch your money grow with zero stress.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top:60px;">
+                <span class="tag">Why Us</span>
+                <h2>Why Choose Finance Credit Solutions for Savings?</h2>
+            </div>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h4><i class="fas fa-hand-holding-heart" style="color:var(--primary-yellow);margin-right:8px;"></i>Accessible</h4>
+                    <p>Start saving from just R50/month. No minimum balance requirements.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-unlock" style="color:var(--primary-yellow);margin-right:8px;"></i>Flexible</h4>
+                    <p>No lock-in periods. Withdraw your money whenever you need it without penalties.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-chart-pie" style="color:var(--primary-yellow);margin-right:8px;"></i>Growth</h4>
+                    <p>Earn competitive interest on your savings. The more you save, the more you earn.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-mobile-alt" style="color:var(--primary-yellow);margin-right:8px;"></i>Convenient</h4>
+                    <p>Manage your savings online or via WhatsApp. Deposit, track, and withdraw easily.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROTECT YOUR LOANS PAGE -->
+    <div id="page-protect-loans" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Protect Your Loans</h1>
+                <p>Credit life cover that protects you and your family if you cannot repay your loans.</p>
+            </div>
+        </div>
+        <div class="container page-content">
+            <div class="content-grid reverse">
+                <div class="content-image">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3 style="margin-top:20px;color:var(--primary-blue);">Peace of Mind</h3>
+                    <p style="color:var(--gray);">Your family is protected, no matter what.</p>
+                </div>
+                <div class="content-text">
+                    <h2>Don't Let Debt Burden Your Family</h2>
+                    <p>What happens to your loans if you are retrenched, disabled, or pass away? Without protection, your family could be left with debt they cannot afford.</p>
+                    <p>Finance Credit Solutions offers affordable credit life cover that settles your outstanding loan balance in these unfortunate events, giving you and your loved ones true peace of mind.</p>
+                    <ul>
+                        <li>Covers retrenchment, disability, and death</li>
+                        <li>Settles your outstanding loan balance</li>
+                        <li>Affordable premiums included in your payment</li>
+                        <li>Quick claims process</li>
+                        <li>Protects your family's financial future</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" onclick="showPage('contact')">Get Covered</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GET OUT OF DEBT PAGE -->
+    <div id="page-get-out-debt" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Get Out of Debt</h1>
+                <p>Our proven process helps South Africans become debt-free and stay that way.</p>
+            </div>
+        </div>
+        <div class="container page-content">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2>Your Path to Financial Freedom</h2>
+                    <p>Being in debt can feel overwhelming, but you are not alone. Thousands of South Africans have walked this path with Finance Credit Solutions and emerged debt-free.</p>
+                    <p>Our comprehensive debt management program doesn't just reduce your payments — it gives you the tools, education, and support to rebuild your financial life and never fall into the debt trap again.</p>
+                    <ul>
+                        <li>Comprehensive debt assessment and planning</li>
+                        <li>Reduced monthly payments you can afford</li>
+                        <li>Financial education and budgeting support</li>
+                        <li>Regular progress reviews and updates</li>
+                        <li>Clearance certificate upon completion</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" onclick="showPage('contact')">Start Your Journey</a>
+                </div>
+                <div class="content-image">
+                    <i class="fas fa-check-circle"></i>
+                    <h3 style="margin-top:20px;color:var(--primary-blue);">Debt Free</h3>
+                    <p style="color:var(--gray);">Join thousands who have regained their freedom.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top:60px;">
+                <span class="tag">Success</span>
+                <h2>Real Results from Real People</h2>
+            </div>
+            <div class="testimonials-grid" style="background:transparent;">
+                <div class="testimonial-card" style="background:var(--light-gray);color:var(--dark-gray);">
+                    <div class="stars" style="color:var(--primary-yellow);"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p style="color:var(--gray);">"Wow...what an awesome company who kept to their every word. I was about to pay thousands to other companies then I met the angels at Finance Credit Solutions. I can now give my family the things they need."</p>
+                    <div class="author" style="color:var(--primary-blue);">Deon</div>
+                </div>
+                <div class="testimonial-card" style="background:var(--light-gray);color:var(--dark-gray);">
+                    <div class="stars" style="color:var(--primary-yellow);"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p style="color:var(--gray);">"Words cannot describe the work these people do. The service is of the highest level. The communications, friendliness, and speed of the service was great. You are simply the best."</p>
+                    <div class="author" style="color:var(--primary-blue);">Trevor</div>
+                </div>
+                <div class="testimonial-card" style="background:var(--light-gray);color:var(--dark-gray);">
+                    <div class="stars" style="color:var(--primary-yellow);"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p style="color:var(--gray);">"Very professional and helpful. Kept me informed and always willing to answer any questions. Best decision I made to get help from Finance Credit Solutions. Thank you."</p>
+                    <div class="author" style="color:var(--primary-blue);">Wendy</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CALCULATOR PAGE -->
+    <div id="page-calculator" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Debt Calculator</h1>
+                <p>See how much you could save with our debt review calculator. No obligation, 100% confidential.</p>
+            </div>
+        </div>
+        <div class="container page-content">
+            <div class="calculator-box">
+                <h2 style="text-align:center;color:var(--primary-blue);margin-bottom:30px;">Calculate Your Potential Savings</h2>
+                <div class="calc-input">
+                    <label>Total Monthly Debt Payments (R)</label>
+                    <input type="number" id="currentPayment" placeholder="e.g. 15000" oninput="calculateDebt()">
+                </div>
+                <div class="calc-input">
+                    <label>Total Debt Amount (R)</label>
+                    <input type="number" id="totalDebt" placeholder="e.g. 300000" oninput="calculateDebt()">
+                </div>
+                <div class="calc-input">
+                    <label>Monthly Income (R)</label>
+                    <input type="number" id="monthlyIncome" placeholder="e.g. 25000" oninput="calculateDebt()">
+                </div>
+                <div class="calc-input">
+                    <label>Number of Creditors</label>
+                    <select id="numCreditors" onchange="calculateDebt()">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5+</option>
+                    </select>
+                </div>
+                <div class="calc-result" id="calcResult">
+                    <h3 id="resultAmount">R0</h3>
+                    <p>Estimated new monthly payment</p>
+                    <p style="margin-top:10px;font-size:13px;">You could save approximately <strong id="resultSave">R0</strong> per month</p>
+                </div>
+                <div style="text-align:center;margin-top:25px;">
+                    <a href="#" class="btn btn-primary" onclick="showPage('contact')">Get Your Free Assessment</a>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top:60px;">
+                <span class="tag">How It Works</span>
+                <h2>Understanding Your Calculation</h2>
+            </div>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h4><i class="fas fa-calculator" style="color:var(--primary-yellow);margin-right:8px;"></i>Assessment</h4>
+                    <p>We look at your income, expenses, and total debt to determine what you can realistically afford.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-handshake" style="color:var(--primary-yellow);margin-right:8px;"></i>Negotiation</h4>
+                    <p>We negotiate with creditors for lower interest rates and extended terms to reduce your payment.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-file-contract" style="color:var(--primary-yellow);margin-right:8px;"></i>Court Order</h4>
+                    <p>A magistrate court order makes your new payment plan legally binding and protects you.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-check-circle" style="color:var(--primary-yellow);margin-right:8px;"></i>Completion</h4>
+                    <p>Once all debt is paid, you receive a clearance certificate and your credit record is restored.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT US PAGE -->
+    <div id="page-about" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>About Us</h1>
+                <p>Discover Finance Credit Solutions, a financial wellness company dedicated to helping South Africans achieve freedom from debt.</p>
+            </div>
+        </div>
+        <div class="container page-content">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2>Welcome to Finance Credit Solutions</h2>
+                    <p>Finance Credit Solutions is a South African financial wellness company specialising in debt counselling, savings solutions, and credit life cover. We are registered with the National Credit Regulator (NCR) and fully compliant with the National Credit Act.</p>
+                    <p>Our mission is simple: to help everyday South Africans do more with their money. Whether you are drowning in debt, looking to save, or want to protect your family, we are here to guide you every step of the way.</p>
+                    <ul>
+                        <li>NCR Registered Debt Counsellors</li>
+                        <li>Over 10 years of industry experience</li>
+                        <li>Helped over 10,000 South Africans</li>
+                        <li>Managed over R50 million in debt</li>
+                        <li>Committed to ethical, transparent service</li>
+                    </ul>
+                </div>
+                <div class="content-image">
+                    <i class="fas fa-building"></i>
+                    <h3 style="margin-top:20px;color:var(--primary-blue);">Trusted & Registered</h3>
+                    <p style="color:var(--gray);">Fully compliant with the National Credit Act.</p>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top:60px;">
+                <span class="tag">Values</span>
+                <h2>Our Values</h2>
+            </div>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h4><i class="fas fa-heart" style="color:var(--primary-yellow);margin-right:8px;"></i>Integrity</h4>
+                    <p>We believe in honest, transparent communication. No hidden fees, no false promises.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-users" style="color:var(--primary-yellow);margin-right:8px;"></i>People First</h4>
+                    <p>Every client is treated as an individual. Your financial situation is unique, and so is our approach.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-lightbulb" style="color:var(--primary-yellow);margin-right:8px;"></i>Innovation</h4>
+                    <p>We use technology to make debt management and savings easier, faster, and more accessible.</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fas fa-trophy" style="color:var(--primary-yellow);margin-right:8px;"></i>Excellence</h4>
+                    <p>We strive for the highest standards in everything we do, from customer service to legal compliance.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLOG PAGE -->
+    <div id="page-blog" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Financial Tips & Insights</h1>
+                <p>Stay informed with the latest advice on debt management, savings, and financial wellness in South Africa.</p>
+            </div>
+        </div>
+        <div class="container page-content">
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image"><i class="fas fa-credit-card"></i></div>
+                    <div class="blog-content">
+                        <div class="date">July 2026</div>
+                        <h3>Why Was My Loan Declined? 3 Common Reasons</h3>
+                        <p>Understanding why lenders decline applications can help you improve your chances. Here are the top three reasons and how to fix them.</p>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image"><i class="fas fa-chart-line"></i></div>
+                    <div class="blog-content">
+                        <div class="date">June 2026</div>
+                        <h3>Good Credit Score in South Africa: Full Range Explained</h3>
+                        <p>What is a good credit score in South Africa? We break down the full range from 500 to 750 and what it means for your financial future.</p>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image"><i class="fas fa-briefcase"></i></div>
+                    <div class="blog-content">
+                        <div class="date">June 2026</div>
+                        <h3>Who Will Pay My Loans If I'm Retrenched?</h3>
+                        <p>Retrenchment is a reality for many South Africans. Learn how credit life cover works and why it is essential protection.</p>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image"><i class="fas fa-gavel"></i></div>
+                    <div class="blog-content">
+                        <div class="date">May 2026</div>
+                        <h3>Can I Be Blacklisted While Under Debt Review?</h3>
+                        <p>There is a lot of confusion about debt review and blacklisting. We clear it up with facts from the National Credit Act.</p>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image"><i class="fas fa-piggy-bank"></i></div>
+                    <div class="blog-content">
+                        <div class="date">May 2026</div>
+                        <h3>5 Easy Ways to Start Saving on a Tight Budget</h3>
+                        <p>You don't need a big salary to start saving. These five practical tips will help you build a safety net from any income level.</p>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-image"><i class="fas fa-file-contract"></i></div>
+                    <div class="blog-content">
+                        <div class="date">April 2026</div>
+                        <h3>What Happens After Debt Review? Your Next Steps</h3>
+                        <p>Completing debt review is a huge achievement. Here is what comes next and how to rebuild your credit record.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT US PAGE -->
+    <div id="page-contact" class="page">
+        <div class="page-header">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>Fill out the form or reach out directly. Our team is ready to help you take control of your finances.</p>
+            </div>
+        </div>
+        <div class="container page-content">
+            <div class="contact-grid">
+                <div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Corner Carnie and Klipfontein Road<br>Rylands, Cape Town<br>Western Cape, 7764</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p><a href="tel:0212133151">021 213 3151</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p><a href="https://wa.me/27682322454" target="_blank">068 232 2454</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@financecreditsolutions.co.za">info@financecreditsolutions.co.za</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Business Hours</h4>
+                            <p>Monday - Friday: 08:00 - 17:00<br>Saturday: 09:00 - 13:00<br>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 style="color:var(--primary-blue);margin-bottom:25px;">Send Us a Message</h3>
+                    <form onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" required placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" required placeholder="Your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" required placeholder="Your email address">
+                        </div>
+                        <div class="form-group">
+                            <label>Service Interested In</label>
+                            <select required>
+                                <option value="">Select a service</option>
+                                <option value="debt-review">Debt Review</option>
+                                <option value="clearance">Clearance Certificate</option>
+                                <option value="savings">Savings</option>
+                                <option value="protect-loans">Protect Your Loans</option>
+                                <option value="general">General Enquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Finance <span>Credit</span> Solutions</h3>
+                    <p>Helping South Africans do MORE with their money. Registered debt counselling, savings solutions, and financial wellness services.</p>
+                    <div class="footer-social" style="margin-top:20px;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/27682322454" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Our Solutions</h4>
+                    <ul>
+                        <li><a onclick="showPage('debt-review')">Debt Review</a></li>
+                        <li><a onclick="showPage('clearance-certificate')">Clearance Certificate</a></li>
+                        <li><a onclick="showPage('savings')">Savings</a></li>
+                        <li><a onclick="showPage('protect-loans')">Protect Your Loans</a></li>
+                        <li><a onclick="showPage('get-out-debt')">Get Out of Debt</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a onclick="showPage('about')">About Us</a></li>
+                        <li><a onclick="showPage('blog')">Blog</a></li>
+                        <li><a onclick="showPage('contact')">Contact Us</a></li>
+                        <li><a onclick="showPage('calculator')">Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">POPIA Compliance</a></li>
+                        <li><a href="#">NCR Registration</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div> Finance Credit Solutions. All rights reserved. NCR Registered.</div>
+                <div>Corner Carnie & Klipfontein Rd, Rylands, Cape Town, 7764</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/27682322454" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <div class="whatsapp-tooltip">Chat with us on WhatsApp</div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) targetPage.classList.add('active');
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function toggleDropdown(e) {
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                const menu = e.target.closest('li').querySelector('.dropdown-menu');
+                if (menu) menu.classList.toggle('active');
+            }
+        }
+
+        function toggleFaq(element) {
+            element.parentElement.classList.toggle('active');
+        }
+
+        function calculateDebt() {
+            const currentPayment = parseFloat(document.getElementById('currentPayment').value) || 0;
+            const totalDebt = parseFloat(document.getElementById('totalDebt').value) || 0;
+            const monthlyIncome = parseFloat(document.getElementById('monthlyIncome').value) || 0;
+
+            if (currentPayment > 0 && monthlyIncome > 0) {
+                const debtToIncome = totalDebt / (monthlyIncome * 12);
+                let reductionRate = 0.3;
+                if (debtToIncome > 2) reductionRate = 0.5;
+                else if (debtToIncome > 1) reductionRate = 0.4;
+
+                const newPayment = Math.round(currentPayment * (1 - reductionRate));
+                const savings = currentPayment - newPayment;
+
+                document.getElementById('resultAmount').textContent = 'R' + newPayment.toLocaleString();
+                document.getElementById('resultSave').textContent = 'R' + savings.toLocaleString();
+                document.getElementById('calcResult').classList.add('show');
+            } else {
+                document.getElementById('calcResult').classList.remove('show');
+            }
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            showToast('Thank you! We will contact you shortly.', 'success');
+            e.target.reset();
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show ' + type;
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
